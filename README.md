@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✻ Claude Code Wrapped
+# ✻ Vibe Wrapped
 
 **Your AI coding year, roasted. Right in your terminal.**
 
@@ -8,12 +8,12 @@ Spotify Wrapped for Claude Code, Codex and Cursor. It reads what your AI tools l
 then tells you who you cheated on, how many times your AI reached for `sed`, and how many times you typed "done?".
 
 ```bash
-npx github:snehaa-eth/claude-code-wrapped
+npx github:snehaa-eth/vibe-wrapped
 ```
 
-[**Website**](https://codewrapped-2026.vercel.app) · [**Sample wrap**](https://codewrapped-2026.vercel.app/s#sample) · [⭐ Star if it roasted you](https://github.com/snehaa-eth/claude-code-wrapped)
+[**Website**](https://vibe-wrapped-2026.vercel.app) · [**Sample wrap**](https://vibe-wrapped-2026.vercel.app/s#sample) · [⭐ Star if it roasted you](https://github.com/snehaa-eth/vibe-wrapped)
 
-<img src="docs/terminal.gif" alt="claude-code-wrapped running in a terminal" width="760">
+<img src="docs/terminal.gif" alt="vibe-wrapped running in a terminal" width="760">
 
 </div>
 
@@ -54,20 +54,20 @@ It uses whichever of these you have. One tool works. All three is funnier.
 - **Nothing is uploaded.** The script reads local files and draws in your terminal.
 - **Live roast is opt-in.** It runs `claude -p` on your own account and sends only summary numbers.
 - **The share video is made in your browser.** Your numbers travel in the link's `#fragment`, and browsers never send that part to a server. Project names are left out of the link.
-- **It's one readable file**, with no dependencies: [`cli/claude-wrapped.mjs`](cli/claude-wrapped.mjs).
+- **It's one readable file**, with no dependencies: [`cli/vibe-wrapped.mjs`](cli/vibe-wrapped.mjs).
 
 ## Options
 
 ```bash
-npx github:snehaa-eth/claude-code-wrapped              # your wrap
-npx github:snehaa-eth/claude-code-wrapped --sample     # made-up data, try it first
-npx github:snehaa-eth/claude-code-wrapped --year 2025  # another year
-npx github:snehaa-eth/claude-code-wrapped --no-ai      # built-in jokes only
-npx github:snehaa-eth/claude-code-wrapped --json       # raw stats
-npx github:snehaa-eth/claude-code-wrapped --link       # just print your share link
+npx github:snehaa-eth/vibe-wrapped              # your wrap
+npx github:snehaa-eth/vibe-wrapped --sample     # made-up data, try it first
+npx github:snehaa-eth/vibe-wrapped --year 2025  # another year
+npx github:snehaa-eth/vibe-wrapped --no-ai      # built-in jokes only
+npx github:snehaa-eth/vibe-wrapped --json       # raw stats
+npx github:snehaa-eth/vibe-wrapped --link       # just print your share link
 ```
 
-No npx? `curl -fsSL https://codewrapped-2026.vercel.app/wrap.mjs -o /tmp/wrap.mjs && node /tmp/wrap.mjs`
+No npx? `curl -fsSL https://vibe-wrapped-2026.vercel.app/wrap.mjs -o /tmp/wrap.mjs && node /tmp/wrap.mjs`
 
 Keys: **Enter / →** next · **←** back · **1-4** quizzes · **S** share · **q** quit. Needs Node 18+.
 
@@ -78,7 +78,7 @@ Pull requests are welcome, especially **readers for more tools**: Windsurf, GitH
 Better jokes are welcome too. The built-in roasts live in `roasts()`.
 
 ```bash
-git clone https://github.com/snehaa-eth/claude-code-wrapped && cd claude-code-wrapped
+git clone https://github.com/snehaa-eth/vibe-wrapped && cd vibe-wrapped
 npm run sample        # play the terminal show with sample data
 npm run site:dev      # landing + share page on http://localhost:3000
 ```
@@ -86,7 +86,7 @@ npm run site:dev      # landing + share page on http://localhost:3000
 ## Layout
 
 ```
-cli/claude-wrapped.mjs   the whole terminal app (zero dependencies)
+cli/vibe-wrapped.mjs   the whole terminal app (zero dependencies)
 site/public/             landing page, share/video page (s.html), og image
 site/server.mjs          optional tiny server for self-hosting
 ```
@@ -95,7 +95,7 @@ site/server.mjs          optional tiny server for self-hosting
 
 <div align="center">
 
-If it made you laugh, **[⭐ star it](https://github.com/snehaa-eth/claude-code-wrapped)** and follow **[@snehaa-eth](https://github.com/snehaa-eth)**.
+If it made you laugh, **[⭐ star it](https://github.com/snehaa-eth/vibe-wrapped)** and follow **[@snehaa-eth](https://github.com/snehaa-eth)**.
 
 <sub>Unofficial fan project. Not affiliated with Anthropic, OpenAI or Anysphere.</sub>
 

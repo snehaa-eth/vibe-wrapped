@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// claude-wrapped — your year of AI coding (Claude Code + Codex + Cursor), roasted, in your terminal.
+// vibe-wrapped — your year of AI coding (Claude Code + Codex + Cursor), roasted, in your terminal.
 // Reads ~/.claude, ~/.codex and Cursor's local chat database on THIS machine. Nothing is uploaded.
 // Optional: your own `claude` CLI writes the jokes (gets only summary numbers).
 // Optional: the share page gets your numbers in the URL #fragment, which never reaches a server.
@@ -10,14 +10,14 @@ import { spawn } from 'node:child_process';
 import { StringDecoder } from 'node:string_decoder';
 
 const SITE = process.env.WRAPPED_SITE || '__SITE__';
-const SITE_URL = SITE.startsWith('__') ? 'https://codewrapped-2026.vercel.app' : SITE;
-const REPO = 'https://github.com/snehaa-eth/claude-code-wrapped';
+const SITE_URL = SITE.startsWith('__') ? 'https://vibe-wrapped-2026.vercel.app' : SITE;
+const REPO = 'https://github.com/snehaa-eth/vibe-wrapped';
 
 const args = process.argv.slice(2);
 const flag = f => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 if (flag('-h') || flag('--help')) {
-  console.log(`claude-wrapped — your AI coding year (Claude Code, Codex, Cursor), roasted.
+  console.log(`vibe-wrapped — your AI coding year (Claude Code, Codex, Cursor), roasted.
 
   --sample        play with made-up data
   --year 2026     pick a year (default: this year)
@@ -391,7 +391,7 @@ function AGE(D) {
 function cheatLine(D) {
   if (!multi(D)) return `Only ${mainT(D).name}. Monogamous. Loyal. Honestly a little boring.`;
   const m = mainT(D), o = D.by.slice(1);
-  if (!hasClaude(D)) return `You installed Claude Code Wrapped without using Claude Code. Bold. Anyway, you cheated on ${m.name} with ${o.map(x => x.name).join(' and ')}.`;
+  if (!hasClaude(D)) return `No Claude Code on this laptop. Bold. Anyway, you cheated on ${m.name} with ${o.map(x => x.name).join(' and ')}.`;
   if (m.key === 'claude') return `You cheated on Claude with ${o.map(x => `${x.name} ${fmt(x.sessions)} times`).join(' and ')}. Claude saw the logs. Claude is fine. Claude is totally fine.`;
   return `Plot twist: ${m.name} is your main. Claude Code got ${D.by.find(b => b.key === 'claude')?.share ?? 0}% of your prompts. It is still writing you a letter.`;
 }
@@ -447,7 +447,7 @@ function roasts(D) {
 let ai = null, aiState = 'off', aiChild = null;
 function startAiRoast(D, P) {
   const facts = { year: D.year, tools_used: D.by.map(b => ({ tool: b.name, sessions: b.sessions, prompts: b.prompts, share_pct: b.share, peak_hour: b.peak, weekly_limit_max_pct: b.limitPct || undefined })), sessions: D.sessions, prompts_typed: D.prompts, tool_calls: D.tool_calls, tokens: D.grand_tokens, active_days: D.active_days, best_streak_days: D.streak, top_projects: D.top_projects.slice(0, 3), top_actions: D.top_tools.slice(0, 5), shell_commands_run_by_the_AI_agents_not_the_user: D.shell_total, top_shell_commands_run_by_AI: D.top_bash.slice(0, 6), sed_commands: D.sed, sed_in_place: D.sed_inplace, file_types: D.top_exts.slice(0, 4), models: D.top_models, subagents_sent: D.agents_total, peak_hour_24h: D.peak_hour, pct_after_midnight: D.night_pct, lines_written_by_ai: D.lines_written, please: D.please, thanks: D.thanks, swears: D.swears, times_asked_why: D.why, favourite_short_replies: D.shorts, top_words_in_prompts: D.top_words.slice(0, 10), longest_session_hours: D.longest_h, personality: P[1] };
-  const prompt = `You are Claude, writing the copy for the user's "Claude Code Wrapped" year in review (it covers every AI coding tool they used: Claude Code, Codex, Cursor), Spotify Wrapped style, as an affectionate ROAST in your own first-person voice. If they used other tools, be playfully jealous about it. Be sarcastic, witty and specific: use the real numbers and names below. Punch at habits, never at identity. No slurs, nothing about appearance, no profanity beyond "damn". Each line 1-2 short sentences, max 160 characters, plain text, no emoji, no hashtags.
+  const prompt = `You are Claude, writing the copy for the user's "Vibe Wrapped" year in review (it covers every AI coding tool they used: Claude Code, Codex, Cursor), Spotify Wrapped style, as an affectionate ROAST in your own first-person voice. If they used other tools, be playfully jealous about it. Be sarcastic, witty and specific: use the real numbers and names below. Punch at habits, never at identity. No slurs, nothing about appearance, no profanity beyond "damn". Each line 1-2 short sentences, max 160 characters, plain text, no emoji, no hashtags.
 
 Stats (JSON): ${JSON.stringify(facts)}
 
@@ -468,7 +468,13 @@ Reply with ONLY a JSON object (no code fence) with these string keys: intro, ros
 /* ───────────────────────── terminal toolkit ───────────────────────── */
 const ESC = '\x1b[';
 const out = s => process.stdout.write(s);
-const rgb = (r, g, b) => `${ESC}38;2;${r};${g};${b}m`;
+const TRUECOLOR = /truecolor|24bit/i.test(process.env.COLORTERM || '') || /iTerm|vscode|WezTerm|ghostty|Hyper|WarpTerminal|tabby|rio/i.test(process.env.TERM_PROGRAM || '') || !!process.env.KITTY_WINDOW_ID || !!process.env.WT_SESSION;
+const to256 = (r, g, b) => {
+  if (Math.max(r, g, b) - Math.min(r, g, b) < 12) { const v = (r + g + b) / 3; return v < 8 ? 16 : v > 238 ? 231 : 232 + Math.round((v - 8) / 247 * 23); }
+  const c = v => v < 48 ? 0 : v < 115 ? 1 : Math.floor((v - 35) / 40);
+  return 16 + 36 * c(r) + 6 * c(g) + c(b);
+};
+const rgb = (r, g, b) => TRUECOLOR ? `${ESC}38;2;${r};${g};${b}m` : `${ESC}38;5;${to256(r, g, b)}m`;
 const K = { or: rgb(217, 119, 87), pk: rgb(245, 160, 130), dim: rgb(125, 122, 118), mute: rgb(175, 170, 165), wh: rgb(242, 238, 230), gr: rgb(130, 205, 130), rd: rgb(235, 95, 95), yl: rgb(242, 200, 105), pu: rgb(170, 140, 235), bl: rgb(110, 170, 240), bd: ESC + '1m', r: ESC + '0m' };
 const TOOLC = { claude: K.or, codex: K.bl, cursor: K.pu };
 const W = () => process.stdout.columns || 100, H = () => process.stdout.rows || 32;
@@ -481,7 +487,8 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 let fast = false; const pend = new Set();
 const sleep = ms => fast || ms <= 0 ? Promise.resolve() : new Promise(r => { const o = () => { clearTimeout(t); pend.delete(o); r(); }; const t = setTimeout(o, ms); pend.add(o); });
 function skip() { fast = true; for (const o of [...pend]) o(); }
-let waiter = null;
+let waiter = null, resized = false, curSlide = [0, 1];
+const RESIZE = '\u0000resize';
 const key = (autoAnswer, autoMs = 2600) => new Promise(r => { waiter = r; if (AUTO) setTimeout(() => { if (waiter === r) { waiter = null; r(autoAnswer); } }, autoMs); });
 
 let M = 4, Y = 4;
@@ -557,7 +564,7 @@ async function quiz(q, opts, correct) {
   draw(null); Y = y0 + opts.length + 1;
   out(at(Y, M) + K.dim + `❯ press 1-${opts.length}` + K.r);
   fast = false;
-  let k; do { k = await key(String(rand(1, opts.length)), 2200); } while (!(+k >= 1 && +k <= opts.length));
+  let k; do { k = await key(String(rand(1, opts.length)), 2200); if (k === RESIZE) { resized = false; chrome(...curSlide); return quiz(q, opts, correct); } } while (!(+k >= 1 && +k <= opts.length));
   out(at(Y, M) + `${ESC}K`);
   draw(+k - 1);
   return +k - 1 === correct;
@@ -586,7 +593,7 @@ const toolNames = () => D.by.map(b => b.name).join(' + ');
 function chrome(i, n) {
   out(`${ESC}2J`);
   const w = W();
-  out(at(1, 2) + K.or + '✻ ' + K.bd + K.wh + 'claude-code-wrapped' + K.r + K.dim + ` ${YEAR} · ${toolNames()}` + (D.mode === 'sample' ? K.yl + '  SAMPLE DATA' : '') + K.r);
+  out(at(1, 2) + K.or + '✻ ' + K.bd + K.wh + 'vibe-wrapped' + K.r + K.dim + ` ${YEAR} · ${toolNames()}` + (D.mode === 'sample' ? K.yl + '  SAMPLE DATA' : '') + K.r);
   const right = `${aiLabel()}   ${i + 1}/${n}`; out(at(1, Math.max(2, w - vis(right))) + K.dim + right + K.r);
   const segW = Math.max(1, Math.floor((w - 2 - (n - 1)) / n)); let bar = '';
   for (let k = 0; k < n; k++) bar += (k < i ? K.or : k === i ? K.pk : K.dim) + (k <= i ? '━' : '─').repeat(segW) + ' ';
@@ -599,7 +606,7 @@ function chrome(i, n) {
 const SLIDES = [
   { run: async () => { // intro
     put(K.dim + '╭' + '─'.repeat(50) + '╮');
-    const t1 = `Welcome to Claude Code Wrapped ${YEAR}!`;
+    const t1 = `Welcome to Vibe Wrapped ${YEAR}!`;
     put(K.dim + '│ ' + K.or + '✻ ' + K.wh + t1 + ' '.repeat(Math.max(0, 46 - t1.length)) + K.dim + '│');
     const t2 = `found: ${D.by.map(b => b.name).join(', ')}`;
     put(K.dim + '│   ' + trunc(t2, 46).padEnd(47) + '│');
@@ -762,7 +769,7 @@ function card(color) {
   const tP = D.top_projects[0]?.[0] || '—', tT = D.top_tools[0]?.[0] || '—';
   const two = (a, b, x, y) => ' ' + c(K.mute, a.padEnd(12)) + c(K.wh + K.bd, trunc(b, 14).padEnd(15)) + c(K.mute, x.padEnd(12)) + c(K.wh + K.bd, trunc(y, 14).padEnd(15));
   const one = (a, b) => ' ' + c(K.mute, a.padEnd(12)) + c(K.wh + K.bd, trunc(b, w - 14).padEnd(w - 13));
-  const head = ` ✻ CLAUDE CODE WRAPPED ${YEAR}`, who = `@${D.user} `;
+  const head = ` ✻ VIBE WRAPPED ${YEAR}`, who = `@${D.user} `;
   const body = [
     c(K.or, head) + ' '.repeat(Math.max(1, w - head.length - who.length)) + c(K.dim, who),
     c(K.dim, ' ' + '─'.repeat(w - 2) + ' '),
@@ -839,7 +846,7 @@ async function askAi() {
   p(K.dim + '  It runs `claude -p` on your account and sends it only the summary numbers.'); y++;
   p(K.wh + '  1. Yes, roast me properly'); p(K.wh + '  2. No, use the built-in jokes'); y++;
   p(K.dim + '  ❯ press 1 or 2');
-  let k; do { k = await key('2', 1500); } while (k !== '1' && k !== '2');
+  let k; do { k = await key('2', 1500); if (k === RESIZE) { resized = false; return askAi(); } } while (k !== '1' && k !== '2');
   return k === '1';
 }
 const which = cmd => (process.env.PATH || '').split(path.delimiter).some(d => { try { fs.accessSync(path.join(d, cmd)); return true; } catch { return false; } });
@@ -850,13 +857,17 @@ async function main() {
     if (flag('--link')) { P = persona(D); BASE = roasts(D); console.log(shareUrl()); } else console.log(JSON.stringify(D, null, 2));
     return;
   }
-  if (!process.stdout.isTTY) { console.error('claude-wrapped needs a real terminal. Try --json.'); process.exit(1); }
+  if (!process.stdout.isTTY) { console.error('vibe-wrapped needs a real terminal. Try --json.'); process.exit(1); }
   if (process.stdin.isTTY) process.stdin.setRawMode(true);
   process.stdin.resume();
   process.stdin.on('data', b => {
     const k = b.toString();
     if (k === 'q' || k === '\x03' || k === '\x1b') return quit(0);
     if (waiter) { const w = waiter; waiter = null; w(k); } else skip();
+  });
+  process.stdout.on('resize', () => {
+    out(`${ESC}2J`); resized = true;
+    if (waiter) { const w = waiter; waiter = null; w(RESIZE); } else skip();
   });
   enter();
   if (flag('--sample')) D = SAMPLE();
@@ -870,17 +881,23 @@ async function main() {
   const slides = SLIDES.filter(s => !s.when || s.when());
   let i = 0, share = false;
   while (i < slides.length) {
-    fast = false; chrome(i, slides.length);
+    curSlide = [i, slides.length];
+    fast = false; resized = false; chrome(i, slides.length);
     await slides[i].run();
-    fast = false;
     const last = i === slides.length - 1;
-    const k = await key(last ? '\r' : '\r', last ? 4000 : 3200);
+    let k;
+    for (;;) {
+      while (resized) { resized = false; fast = true; chrome(i, slides.length); await slides[i].run(); }
+      fast = false;
+      k = await key('\r', last ? 4000 : 3200);
+      if (k !== RESIZE) break;
+    }
     if (k === '\x1b[D' || k === 'h' || k === '\x7f') i = Math.max(0, i - 1);
     else if (last && (k === 's' || k === 'S')) { share = true; i++; }
     else i++;
   }
   aiChild?.kill(); leave();
-  const file = path.join(HOME, `claude-wrapped-${YEAR}.txt`);
+  const file = path.join(HOME, `vibe-wrapped-${YEAR}.txt`);
   try { fs.writeFileSync(file, card(false).join('\n') + '\n'); } catch {}
   console.log('\n' + card(true).join('\n') + '\n');
   const url = shareUrl();

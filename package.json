@@ -1,20 +1,20 @@
 {
-  "name": "claude-code-wrapped",
+  "name": "vibe-wrapped",
   "version": "1.0.0",
   "description": "Your AI coding year (Claude Code + Codex + Cursor), roasted, right in your terminal.",
   "type": "module",
-  "bin": { "claude-code-wrapped": "cli/claude-wrapped.mjs" },
-  "files": ["cli/claude-wrapped.mjs"],
+  "bin": { "vibe-wrapped": "cli/vibe-wrapped.mjs" },
+  "files": ["cli/vibe-wrapped.mjs"],
   "scripts": {
-    "start": "node cli/claude-wrapped.mjs",
-    "sample": "node cli/claude-wrapped.mjs --sample",
-    "site:sync": "cp cli/claude-wrapped.mjs site/public/wrap.mjs",
+    "start": "node cli/vibe-wrapped.mjs",
+    "sample": "node cli/vibe-wrapped.mjs --sample",
+    "site:sync": "cp cli/vibe-wrapped.mjs site/public/wrap.mjs",
     "site:dev": "npm run site:sync && node site/server.mjs"
   },
   "engines": { "node": ">=18" },
   "keywords": ["claude", "claude-code", "codex", "cursor", "wrapped", "year-in-review", "cli", "terminal", "ai"],
   "author": "Snehaa Gupta (https://github.com/snehaa-eth)",
-  "repository": { "type": "git", "url": "git+https://github.com/snehaa-eth/claude-code-wrapped.git" },
-  "homepage": "https://codewrapped-2026.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/snehaa-eth/vibe-wrapped.git" },
+  "homepage": "https://vibe-wrapped-2026.vercel.app",
   "license": "MIT"
 }

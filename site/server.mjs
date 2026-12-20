@@ -1,4 +1,4 @@
-// Tiny zero-dependency static server for claude-code-wrapped.
+// Tiny zero-dependency static server for vibe-wrapped.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,4 +24,4 @@ http.createServer((req, res) => {
     headers['cache-control'] = 'no-cache';
   } else headers['cache-control'] = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
   res.writeHead(200, headers).end(body);
-}).listen(process.env.PORT || 3000, () => console.log('claude-code-wrapped on', process.env.PORT || 3000));
+}).listen(process.env.PORT || 3000, () => console.log('vibe-wrapped on', process.env.PORT || 3000));

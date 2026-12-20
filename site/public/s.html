@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Claude Code Wrapped</title>
+<title>My Vibe Wrapped</title>
 <meta name="description" content="My AI coding year, roasted. Claude Code + Codex + Cursor.">
-<meta property="og:title" content="Claude Code Wrapped">
+<meta property="og:title" content="Vibe Wrapped">
 <meta property="og:description" content="Your AI coding year, roasted. Claude Code + Codex + Cursor, right in your terminal.">
 <meta property="og:image" content="/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
 </style>
 </head>
 <body>
-<header><a href="/"><b>✻</b> claude-code-wrapped</a><span><a href="https://github.com/snehaa-eth/claude-code-wrapped" target="_blank" rel="noopener">⭐ star</a> &nbsp; <a href="/">get yours →</a></span></header>
+<header><a href="/"><b>✻</b> vibe-wrapped</a><span><a href="https://github.com/snehaa-eth/vibe-wrapped" target="_blank" rel="noopener">⭐ star</a> &nbsp; <a href="/">get yours →</a></span></header>
 <div class="wrap">
   <canvas id="cv"></canvas>
   <div class="panel">
@@ -56,7 +56,7 @@
     <button id="shareNative" style="display:none">↗ Share video to an app (phone)</button>
     <button id="copy">⧉ Copy post text</button>
     <div class="step">3 · say thanks</div>
-    <a class="btn" href="https://github.com/snehaa-eth/claude-code-wrapped" target="_blank" rel="noopener">⭐ Star it on GitHub</a>
+    <a class="btn" href="https://github.com/snehaa-eth/vibe-wrapped" target="_blank" rel="noopener">⭐ Star it on GitHub</a>
     <p class="note">X doesn't let websites attach a video for you. Click "Post on X", then drag the video you downloaded into the post.</p>
     <p class="note">Unofficial fan project. Not affiliated with Anthropic, OpenAI or Anysphere.</p>
   </div>
@@ -84,7 +84,7 @@ function decode() {
 }
 const D = decode();
 const multi = D.by.length > 1;
-const HOST = location.host || 'claude-wrapped';
+const HOST = location.host || 'vibe-wrapped';
 const fmt = n => { n = +n || 0; const a = Math.abs(n), t = (v, d) => v.toFixed(d).replace(/\.0$/, ''); if (a >= 1e9) return t(n / 1e9, 1) + 'B'; if (a >= 1e6) return t(n / 1e6, 1) + 'M'; if (a >= 1e4) return t(n / 1e3, a >= 1e5 ? 0 : 1) + 'K'; return Math.round(n).toLocaleString('en-US'); };
 const hr = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
 if (D.sample) { $('title').innerHTML = 'A <span>sample</span> wrap.'; $('sub').textContent = 'Made-up numbers. Run the command on the home page to get your own.'; }
@@ -125,11 +125,11 @@ function chrome(i, n, p) {
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   rr(40, 40, W - 80, H - 80, 30); x.fillStyle = C.win; x.fill(); x.strokeStyle = '#33302c'; x.lineWidth = 2; x.stroke();
   ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => { x.beginPath(); x.arc(90 + k * 34, 92, 11, 0, 7); x.fillStyle = c; x.fill(); });
-  txt('~ claude-code-wrapped — zsh', W / 2, 101, 24, C.dim, 400, 'center');
+  txt('~ vibe-wrapped — zsh', W / 2, 101, 24, C.dim, 400, 'center');
   x.fillStyle = '#2a2825'; x.fillRect(40, 140, W - 80, 2);
   const sw = (W - 160 - (n - 1) * 8) / n;
   for (let k = 0; k < n; k++) { x.fillStyle = '#34312d'; x.fillRect(80 + k * (sw + 8), 166, sw, 6); x.fillStyle = C.or; x.fillRect(80 + k * (sw + 8), 166, sw * (k < i ? 1 : k === i ? p : 0), 6); }
-  txt(`✻ CLAUDE CODE WRAPPED ${D.y}`, L, H - 82, 22, C.or, 700);
+  txt(`✻ VIBE WRAPPED ${D.y}`, L, H - 82, 22, C.or, 700);
   const hd = $('handle').value.trim().replace(/^@?/, '@');
   txt(hd.length > 1 ? hd : HOST, W - L, H - 82, 22, C.dim, 400, 'right');
 }
@@ -137,7 +137,7 @@ function chrome(i, n, p) {
 const scenes = [
   { d: 2600, f(p) { // intro
     rr(L, 230, W - L * 2, 170, 18); x.strokeStyle = C.or; x.lineWidth = 3; x.stroke();
-    txt('✻', L + 36, 300, 40, C.or, 700); txt(`Welcome to Claude Code Wrapped!`, L + 90, 300, 30, C.wh, 700);
+    txt('✻', L + 36, 300, 40, C.or, 700); txt(`Welcome to Vibe Wrapped!`, L + 90, 300, 30, C.wh, 700);
     txt(`found: ${D.by.map(b => b[1]).join(', ')}`, L + 90, 355, 24, C.dim);
     const cmd = '/wrapped'; txt('> ' + cmd.slice(0, Math.floor(cmd.length * seg(p, .12, .4))), L, 500, 40, C.wh, 700);
     if (p > .42) bigNum(String(D.y), 820, 300, seg(p, .42, .7));
@@ -236,7 +236,7 @@ function loop(now) {
 /* ───────── video ───────── */
 const postText = () => {
   const by = D.by.map(b => `${b[1].replace(' Code', '')} ${b[4]}%`).join(' · ');
-  return `My ${D.y} Claude Code Wrapped ✻\n\n${fmt(D.s)} sessions · ${fmt(D.tk)} tokens\n${multi ? `AI roster: ${by}\n` : ''}My AIs ran sed ${fmt(D.sed)} times (not me)\nCatchphrase: "${D.cw}" ×${D.cn}\nApparently I'm ${D.per[1]} ${D.per[0]}\n\nGet roasted 👇\nhttps://${HOST}`;
+  return `My ${D.y} Vibe Wrapped ✻\n\n${fmt(D.s)} sessions · ${fmt(D.tk)} tokens\n${multi ? `AI roster: ${by}\n` : ''}My AIs ran sed ${fmt(D.sed)} times (not me)\nCatchphrase: "${D.cw}" ×${D.cn}\nApparently I'm ${D.per[1]} ${D.per[0]}\n\nGet roasted 👇\nhttps://${HOST}`;
 };
 let videoFile = null;
 function pickType() { for (const t of ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t; return null; }
@@ -250,7 +250,7 @@ async function makeVideo() {
   rec.start(250); recording = rec; start = performance.now();
   await done; recording = null; start = performance.now();
   const mp4 = type.startsWith('video/mp4');
-  videoFile = new File(chunks, `claude-code-wrapped-${D.y}.${mp4 ? 'mp4' : 'webm'}`, { type: mp4 ? 'video/mp4' : 'video/webm' });
+  videoFile = new File(chunks, `vibe-wrapped-${D.y}.${mp4 ? 'mp4' : 'webm'}`, { type: mp4 ? 'video/mp4' : 'video/webm' });
   btn.disabled = false; btn.textContent = '⬇ Download video again'; $('bar').style.display = 'none';
   $('msg').textContent = mp4 ? '✓ Saved. Now hit "Post on X" and drop the video in.' : '✓ Saved as WebM. X needs MP4: if it refuses the file, record again in an up-to-date Chrome or Safari.';
   if (navigator.canShare && navigator.canShare({ files: [videoFile] })) $('shareNative').style.display = 'flex';

@@ -1,5 +1,5 @@
 {
-  "name": "claude-code-wrapped-site",
+  "name": "vibe-wrapped-site",
   "private": true,
   "type": "module",
   "scripts": { "start": "node server.mjs" },
