@@ -4,7 +4,7 @@
 
 **Your AI coding year, roasted. Right in your terminal.**
 
-Spotify Wrapped for Claude Code, Codex and Cursor. It reads what your AI tools left on your laptop,<br>
+A year-in-review for Claude Code, Codex and Cursor. It reads what your AI tools left on your laptop,<br>
 then tells you who you cheated on, how many times your AI reached for `sed`, and how many times you typed "done?".
 
 ```bash
