@@ -17,23 +17,6 @@ npx github:snehaa-eth/vibe-wrapped
 
 </div>
 
-## What you get
-
-An 18-screen animated show in your terminal, then a shareable video.
-
-| | |
-|---|---|
-| **The AI roster** | Which AIs you used and how much. Your main gets "Main character", the next gets "Side piece", the third is "The ex you still text". |
-| **The sed count** | Every shell command your agents ran, split and counted, `sed -i` included. It's *their* habit, so it roasts them, not you. |
-| **Tokens burned** | Total across every tool, plus how many novels' worth of text was written to you. |
-| **The 3 AM ratio** | A 24-hour chart of when you summon them, and which AI got which hour. |
-| **Coding age** | A slot machine that guesses how old you code, from *your* habits only. |
-| **Your catchphrase** | The short reply you typed most. "done?" ×93 rains down the screen. |
-| **Pop quizzes** | Guess which command your AIs ran most (grep? sed? git?) and your favourite project. Press 1-4. |
-| **Your year as a commit** | `git log -1` with every AI as a co-author. |
-| **Your persona** | The 3 AM Goblin, The AI Polyamorist, Middle Manager of Robots, and more. |
-| **Live roast** *(optional)* | Say yes and your own `claude` CLI writes every joke from your real numbers. |
-
 <div align="center">
 <img src="docs/share-video.gif" alt="the share video" width="380">
 <p><sub>Press <b>S</b> at the end to make this video in your browser, then post it on X.</sub></p>
