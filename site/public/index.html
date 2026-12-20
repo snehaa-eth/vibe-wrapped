@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code Wrapped — your AI coding year, roasted</title>
+<meta name="description" content="Your year with Claude Code, Codex and Cursor, roasted in your terminal. Reads your local logs. Uploads nothing.">
+<meta property="og:title" content="Claude Code Wrapped">
+<meta property="og:description" content="Your AI coding year, roasted. Claude Code + Codex + Cursor, right in your terminal. One command.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d97757'>✻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --or:#d97757; --bg:#0e0e0d; --wh:#f2eee6; --dim:#8a857f; --line:#2f2d2a; --yl:#f2c869; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--wh); font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; overflow-x:hidden; }
+  .glow { position:fixed; inset:-20% -20% auto auto; width:900px; height:900px; background:radial-gradient(circle, rgba(217,119,87,.18), transparent 60%); pointer-events:none; }
+  .spin { position:fixed; right:-120px; bottom:-140px; font-size:520px; color:rgba(217,119,87,.06); animation:rot 40s linear infinite; pointer-events:none; line-height:1; }
+  @keyframes rot { to { transform:rotate(360deg); } }
+  main { max-width:1120px; margin:0 auto; padding:28px 24px 60px; display:grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center; min-height:100vh; position:relative; }
+  @media (max-width:880px) { main { grid-template-columns:1fr; } }
+  .top { font-size:13px; color:var(--dim); margin-bottom:40px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .top b { color:var(--or); }
+  .gh { margin-left:auto; color:var(--wh); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 12px; } .gh:hover { border-color:var(--or); }
+  h1 { font-size:clamp(34px,5.2vw,60px); line-height:1.05; margin:0 0 18px; letter-spacing:-.02em; }
+  h1 .o { color:var(--or); }
+  .lead { color:#c9c3bb; font-size:15px; line-height:1.7; max-width:560px; }
+  .tabs { margin-top:30px; display:flex; gap:6px; } .tabs button { background:none; border:1px solid var(--line); color:var(--dim); font:inherit; font-size:12px; padding:6px 12px; border-radius:8px 8px 0 0; cursor:pointer; } .tabs button.on { color:var(--wh); border-color:var(--or); }
+  .cmd { display:flex; align-items:center; gap:12px; background:#151413; border:1px solid var(--or); border-radius:0 12px 12px 12px; padding:16px 16px 16px 18px; font-size:14px; box-shadow:0 10px 50px rgba(217,119,87,.12); }
+  .cmd code { flex:1; white-space:nowrap; overflow-x:auto; color:var(--wh); } .cmd code::before { content:'$ '; color:var(--or); }
+  .cmd button { background:var(--or); color:#141413; border:0; border-radius:8px; padding:9px 14px; font:inherit; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .hint { font-size:12px; color:var(--dim); margin-top:10px; }
+  ul { list-style:none; padding:0; margin:30px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; font-size:13px; color:#c9c3bb; }
+  li::before { content:'⎿ '; color:var(--or); }
+  .tools { margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; } .tools span { border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; } .tools i { font-style:normal; }
+  .phone { position:relative; }
+  .phone iframe { width:100%; aspect-ratio:4/5; border:0; border-radius:18px; box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 0 1px #2a2825; background:#141413; display:block; }
+  .phone a { display:block; text-align:center; margin-top:12px; font-size:12px; color:var(--dim); }
+  .priv { margin-top:34px; border-top:1px solid var(--line); padding-top:18px; font-size:12px; color:var(--dim); line-height:1.7; }
+  .priv b { color:var(--wh); }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="spin">✻</div>
+<main>
+  <section>
+    <div class="top"><b>✻</b> claude-code-wrapped · open source <a class="gh" href="https://github.com/snehaa-eth/claude-code-wrapped" target="_blank" rel="noopener">⭐ Star on GitHub</a></div>
+    <h1>Your AI coding year,<br><span class="o">roasted.</span></h1>
+    <p class="lead">A year-in-review that plays inside your terminal. It reads what Claude Code, Codex and Cursor left on your laptop, then tells you who you cheated on, how many times your AI reached for <b>sed</b>, and how many times you typed "done?".</p>
+    <div class="tabs"><button class="on" data-os="npx">npx</button><button data-os="unix">curl</button><button data-os="win">Windows</button></div>
+    <div class="cmd"><code id="cmd"></code><button id="cp">copy</button></div>
+    <div class="hint">needs Node 18+ · ~20 seconds to read your logs · press <b>q</b> anytime to bail</div>
+    <div class="tools"><span><i style="color:#d97757">●</i> Claude Code</span><span><i style="color:#6eaaf0">●</i> Codex</span><span><i style="color:#aa8ceb">●</i> Cursor</span><span>uses whichever you have</span></div>
+    <ul>
+      <li>who you cheated on</li><li>sed count (theirs, not yours)</li>
+      <li>tokens burned</li><li>your 3 AM ratio</li>
+      <li>your catchphrase</li><li>coding age (spiritual)</li>
+      <li>please vs. swears</li><li>your year as a git commit</li>
+    </ul>
+    <div class="priv"><b>Nothing leaves your machine.</b> The script reads your local logs and draws in your terminal. If you say yes, your own <code>claude</code> writes the jokes from the summary numbers. The share video is made in your browser from numbers in the link's #fragment, which browsers never send to a server. Read the script first if you like: <a href="/wrap.mjs" style="color:var(--or)">/wrap.mjs</a>.<br>Unofficial fan project. Not affiliated with Anthropic, OpenAI or Anysphere.<br>Made by <a href="https://github.com/snehaa-eth" style="color:var(--or)">@snehaa-eth</a> · <a href="https://github.com/snehaa-eth/claude-code-wrapped" style="color:var(--or)">source on GitHub</a></div>
+  </section>
+  <section class="phone">
+    <iframe src="/s?embed=1#sample" title="sample wrap" loading="lazy"></iframe>
+    <a href="/s#sample">watch a sample wrap →</a>
+  </section>
+</main>
+<script>
+const O = location.origin;
+const CMDS = {
+  npx: `npx github:snehaa-eth/claude-code-wrapped`,
+  unix: `curl -fsSL ${O}/wrap.mjs -o /tmp/wrap.mjs && node /tmp/wrap.mjs`,
+  win: `iwr ${O}/wrap.mjs -OutFile $env:TEMP\\wrap.mjs; node $env:TEMP\\wrap.mjs`,
+};
+let os = 'npx';
+const show = () => { document.getElementById('cmd').textContent = CMDS[os]; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.os === os)); };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { os = b.dataset.os; show(); });
+document.getElementById('cp').onclick = async e => { try { await navigator.clipboard.writeText(CMDS[os]); e.target.textContent = 'copied ✓'; setTimeout(() => e.target.textContent = 'copy', 1500); } catch {} };
+show();
+</script>
+</body>
+</html>

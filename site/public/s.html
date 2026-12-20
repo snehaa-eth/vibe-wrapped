@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Claude Code Wrapped</title>
+<meta name="description" content="My AI coding year, roasted. Claude Code + Codex + Cursor.">
+<meta property="og:title" content="Claude Code Wrapped">
+<meta property="og:description" content="Your AI coding year, roasted. Claude Code + Codex + Cursor, right in your terminal.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d97757'>✻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --or:#d97757; --bg:#0e0e0d; --wh:#f2eee6; --dim:#8a857f; --line:#2f2d2a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--wh); font-family:'JetBrains Mono',ui-monospace,Menlo,monospace; min-height:100vh; }
+  header { padding:18px 24px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--dim); }
+  header a { color:var(--wh); text-decoration:none; } header b { color:var(--or); }
+  .wrap { display:flex; gap:40px; padding:8px 24px 40px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  canvas { width:min(460px,92vw); aspect-ratio:4/5; border-radius:16px; box-shadow:0 30px 90px rgba(217,119,87,.18); background:#141413; display:block; }
+  .panel { width:min(400px,92vw); }
+  h1 { font-size:22px; margin:4px 0 8px; } h1 span { color:var(--or); }
+  p { color:var(--dim); font-size:13px; line-height:1.65; margin:8px 0; }
+  .step { font-size:11px; color:var(--dim); margin:18px 0 6px; letter-spacing:.08em; text-transform:uppercase; }
+  button, a.btn { display:flex; align-items:center; gap:10px; width:100%; margin:8px 0; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:#1b1a18; color:var(--wh); font:inherit; font-size:14px; cursor:pointer; text-decoration:none; transition:transform .1s, border-color .2s; }
+  button:hover, a.btn:hover { border-color:var(--or); transform:translateY(-1px); }
+  button.primary { background:var(--or); border-color:var(--or); color:#141413; font-weight:800; }
+  button.x { background:#fff; color:#000; border-color:#fff; font-weight:800; }
+  button:disabled { opacity:.55; cursor:progress; transform:none; }
+  input { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#141413; color:var(--wh); font:inherit; font-size:14px; }
+  input:focus { outline:none; border-color:var(--or); }
+  .bar { height:6px; background:#26241f; border-radius:6px; overflow:hidden; margin-top:8px; display:none; } .bar i { display:block; height:100%; width:0; background:var(--or); }
+  .msg { font-size:12px; color:var(--or); min-height:18px; margin-top:6px; white-space:pre-line; }
+  .note { font-size:11px; color:#6d6964; }
+  body.embed header, body.embed .panel { display:none; } body.embed { background:transparent; } body.embed .wrap { padding:0; }
+  body.embed canvas { width:100%; box-shadow:none; border-radius:0; }
+</style>
+</head>
+<body>
+<header><a href="/"><b>✻</b> claude-code-wrapped</a><span><a href="https://github.com/snehaa-eth/claude-code-wrapped" target="_blank" rel="noopener">⭐ star</a> &nbsp; <a href="/">get yours →</a></span></header>
+<div class="wrap">
+  <canvas id="cv"></canvas>
+  <div class="panel">
+    <h1 id="title">Your year, <span>roasted</span>.</h1>
+    <p id="sub">This video was made in your browser from the numbers in this link. Nothing was uploaded anywhere.</p>
+    <div class="step">0 · optional</div>
+    <input id="handle" placeholder="your X handle (shows on the video)" maxlength="20" autocomplete="off">
+    <div class="step">1 · get the video</div>
+    <button class="primary" id="dl">⬇ Download video (MP4)</button>
+    <div class="bar" id="bar"><i id="barI"></i></div>
+    <div class="msg" id="msg"></div>
+    <div class="step">2 · post it</div>
+    <button class="x" id="post">𝕏 Post on X</button>
+    <button id="shareNative" style="display:none">↗ Share video to an app (phone)</button>
+    <button id="copy">⧉ Copy post text</button>
+    <div class="step">3 · say thanks</div>
+    <a class="btn" href="https://github.com/snehaa-eth/claude-code-wrapped" target="_blank" rel="noopener">⭐ Star it on GitHub</a>
+    <p class="note">X doesn't let websites attach a video for you. Click "Post on X", then drag the video you downloaded into the post.</p>
+    <p class="note">Unofficial fan project. Not affiliated with Anthropic, OpenAI or Anysphere.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const embed = new URLSearchParams(location.search).has('embed');
+if (embed) document.body.classList.add('embed');
+
+const SAMPLE = { v:1, y:new Date().getFullYear(), sample:1,
+  by:[['claude','Claude Code',3120,318,71,1],['cursor','Cursor',910,140,21,14],['codex','Codex',360,54,8,11]],
+  s:512, p:4390, tk:18.9e9, tc:61230, sh:18400, sed:2980, sedi:2210, st:23, ad:201, ph:22, np:22,
+  h:[82,74,50,24,8,3,3,11,24,34,42,45,39,47,53,55,61,68,63,68,79,89,99,92], cw:'done?', cn:88, tt:'Shell', ln:182400,
+  cmd:[['git',4100],['sed',2980],['npm',2300],['grep',1900]],
+  per:['💞','The AI Polyamorist','Claude Code, Cursor, Codex. You have a type, and it is "whoever answers fastest".'],
+  stat:'Codependent', age:27, ver:'Would pair-program with you again. Reluctantly. Probably at 2 AM.',
+  ro:'You cheated on Claude with Cursor 140 times and Codex 54 times. Claude saw the logs. Claude is fine. Claude is totally fine.',
+  sr:"Not you, them: your AIs ran sed 2,980 times. Billions of parameters, and they edit your code like it's 1974. You just watched.",
+  pl:41, sw:133, why:211 };
+function decode() {
+  const h = location.hash.slice(1);
+  if (!h || h === 'sample') return SAMPLE;
+  try { const b = atob(h.replace(/-/g, '+').replace(/_/g, '/')); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); }
+  catch { return SAMPLE; }
+}
+const D = decode();
+const multi = D.by.length > 1;
+const HOST = location.host || 'claude-wrapped';
+const fmt = n => { n = +n || 0; const a = Math.abs(n), t = (v, d) => v.toFixed(d).replace(/\.0$/, ''); if (a >= 1e9) return t(n / 1e9, 1) + 'B'; if (a >= 1e6) return t(n / 1e6, 1) + 'M'; if (a >= 1e4) return t(n / 1e3, a >= 1e5 ? 0 : 1) + 'K'; return Math.round(n).toLocaleString('en-US'); };
+const hr = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+if (D.sample) { $('title').innerHTML = 'A <span>sample</span> wrap.'; $('sub').textContent = 'Made-up numbers. Run the command on the home page to get your own.'; }
+
+/* ───────── canvas ───────── */
+const W = 1080, H = 1350, cv = $('cv'), x = cv.getContext('2d');
+cv.width = W; cv.height = H;
+const C = { or:'#d97757', pk:'#f5a082', wh:'#f2eee6', dim:'#7d7a76', mute:'#b3ada6', yl:'#f2c869', pu:'#aa8ceb', bl:'#6eaaf0', gr:'#82cd82', rd:'#eb5f5f', bg:'#141413', win:'#1b1a18' };
+const TOOLC = { claude:C.or, codex:C.bl, cursor:C.pu };
+const RANKS = ['Main character', 'Side piece', 'The ex you still text'];
+const F = (s, w = 400) => `${w} ${s}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+const cl = v => Math.max(0, Math.min(1, v));
+const ease = t => 1 - Math.pow(1 - cl(t), 3);
+const seg = (p, a, b) => cl((p - a) / (b - a));
+const rnd = i => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+const L = 110; // left margin
+
+function txt(s, X, Y, size, color, w = 400, align = 'left', alpha = 1) { x.globalAlpha = alpha; x.font = F(size, w); x.fillStyle = color; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(s, X, Y); x.globalAlpha = 1; }
+function wrapLines(s, maxW, size, w = 400) { x.font = F(size, w); const out = []; let line = ''; for (const word of String(s).split(/\s+/)) { const t = line ? line + ' ' + word : word; if (x.measureText(t).width > maxW && line) { out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; }
+function say(s, Y, p, size = 32, maxLines = 5) { // Claude-style reply, typed
+  let lines = wrapLines(s, W - L * 2 - 50, size); if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] += '…'; }
+  const total = lines.join('').length; let shown = Math.floor(total * cl(p));
+  if (p > 0) txt('⏺', L, Y, size, C.or, 700);
+  lines.forEach((l, i) => { const part = l.slice(0, Math.max(0, shown)); shown -= l.length; if (part) txt(part, L + 50, Y + i * size * 1.45, size, C.wh); });
+  return Y + lines.length * size * 1.45;
+}
+function bigNum(s, Y, size, p = 1, colorA = C.pk, colorB = C.or) {
+  x.save(); const g = x.createLinearGradient(0, Y - size, 0, Y); g.addColorStop(0, colorA); g.addColorStop(1, colorB);
+  x.font = F(size, 800); x.fillStyle = g; x.globalAlpha = cl(p * 3); x.textAlign = 'left';
+  let sz = size; while (x.measureText(s).width > W - L * 2 && sz > 60) { sz -= 8; x.font = F(sz, 800); }
+  x.fillText(s, L - 6, Y); x.restore();
+}
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+
+function chrome(i, n, p) {
+  x.fillStyle = '#0e0e0d'; x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * .8, H * .1, 0, W * .8, H * .1, 900); g.addColorStop(0, 'rgba(217,119,87,.20)'); g.addColorStop(1, 'rgba(217,119,87,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  rr(40, 40, W - 80, H - 80, 30); x.fillStyle = C.win; x.fill(); x.strokeStyle = '#33302c'; x.lineWidth = 2; x.stroke();
+  ['#ff5f57', '#febc2e', '#28c840'].forEach((c, k) => { x.beginPath(); x.arc(90 + k * 34, 92, 11, 0, 7); x.fillStyle = c; x.fill(); });
+  txt('~ claude-code-wrapped — zsh', W / 2, 101, 24, C.dim, 400, 'center');
+  x.fillStyle = '#2a2825'; x.fillRect(40, 140, W - 80, 2);
+  const sw = (W - 160 - (n - 1) * 8) / n;
+  for (let k = 0; k < n; k++) { x.fillStyle = '#34312d'; x.fillRect(80 + k * (sw + 8), 166, sw, 6); x.fillStyle = C.or; x.fillRect(80 + k * (sw + 8), 166, sw * (k < i ? 1 : k === i ? p : 0), 6); }
+  txt(`✻ CLAUDE CODE WRAPPED ${D.y}`, L, H - 82, 22, C.or, 700);
+  const hd = $('handle').value.trim().replace(/^@?/, '@');
+  txt(hd.length > 1 ? hd : HOST, W - L, H - 82, 22, C.dim, 400, 'right');
+}
+
+const scenes = [
+  { d: 2600, f(p) { // intro
+    rr(L, 230, W - L * 2, 170, 18); x.strokeStyle = C.or; x.lineWidth = 3; x.stroke();
+    txt('✻', L + 36, 300, 40, C.or, 700); txt(`Welcome to Claude Code Wrapped!`, L + 90, 300, 30, C.wh, 700);
+    txt(`found: ${D.by.map(b => b[1]).join(', ')}`, L + 90, 355, 24, C.dim);
+    const cmd = '/wrapped'; txt('> ' + cmd.slice(0, Math.floor(cmd.length * seg(p, .12, .4))), L, 500, 40, C.wh, 700);
+    if (p > .42) bigNum(String(D.y), 820, 300, seg(p, .42, .7));
+    if (p > .6) txt('your AI coding year,', L, 920, 40, C.wh, 400, 'left', seg(p, .6, .75));
+    if (p > .7) txt('roasted.', L, 980, 52, C.or, 800, 'left', seg(p, .7, .85));
+  } },
+  { d: 3800, f(p) { // roster
+    if (multi) txt('⚠ Wait. We found other AIs', L, 290, 42, C.yl, 800, 'left', seg(p, 0, .1)), txt('on your laptop.', L, 345, 42, C.yl, 800, 'left', seg(p, .05, .15));
+    else txt('Your AI roster', L, 300, 42, C.mute, 700);
+    const max = Math.max(...D.by.map(b => b[2]), 1);
+    D.by.forEach((b, i) => {
+      const Y = 450 + i * 150, e = ease(seg(p, .12 + i * .08, .45 + i * .08)), col = TOOLC[b[0]] || C.or;
+      txt(b[1], L, Y, 34, C.wh, 700);
+      txt(multi ? RANKS[Math.min(i, 2)] : 'The one and only', W - L, Y, 26, col, 700, 'right');
+      x.fillStyle = '#2a2825'; rr(L, Y + 22, W - L * 2, 34, 8); x.fill();
+      x.fillStyle = col; rr(L, Y + 22, Math.max(8, (W - L * 2) * b[2] / max * e), 34, 8); x.fill();
+      txt(`${b[4]}% · ${fmt(b[2])} prompts`, L, Y + 95, 22, C.dim, 400, 'left', e);
+    });
+    say(D.ro, 450 + D.by.length * 150 + 50, seg(p, .45, .95), 28, 6);
+  } },
+  { d: 2400, f(p) { // sessions
+    txt(multi ? 'sessions, across every AI' : 'sessions', L, 330, 38, C.mute, 700);
+    bigNum(fmt(D.s * ease(seg(p, .05, .6))), 600, 260, 1);
+    txt(`${fmt(D.p)} prompts typed by you`, L, 720, 34, C.wh, 400, 'left', seg(p, .4, .6));
+    txt(`${D.ad} active days · ${D.st}-day streak`, L, 780, 34, C.wh, 400, 'left', seg(p, .5, .7));
+    txt(`relationship status: ${D.stat}`, L, 900, 36, C.or, 800, 'left', seg(p, .65, .85));
+  } },
+  { d: 2300, f(p) { // tokens
+    txt('tokens burned', L, 330, 38, C.mute, 700);
+    bigNum(fmt(D.tk * ease(seg(p, .05, .65))), 620, 280, 1);
+    txt('somewhere, a data center fan', L, 760, 34, C.wh, 400, 'left', seg(p, .5, .7));
+    txt('just sighed.', L, 815, 34, C.wh, 400, 'left', seg(p, .55, .75));
+    txt(`${fmt(D.tc)} tool calls · ${fmt(D.ln)} lines written`, L, 920, 28, C.dim, 400, 'left', seg(p, .65, .85));
+  } },
+  { d: 3800, f(p) { // shell + sed
+    txt('your AIs ran', L, 300, 38, C.mute, 700);
+    bigNum(fmt(D.sh * ease(seg(p, .03, .35))), 500, 200, 1);
+    txt('shell commands. not you. them.', L, 570, 32, C.wh, 400, 'left', seg(p, .25, .4));
+    if (D.sed) { txt('…and reached for sed', L, 680, 34, C.yl, 700, 'left', seg(p, .35, .45)); bigNum(`${fmt(D.sed * ease(seg(p, .4, .62)))}×`, 870, 190, seg(p, .4, .5), '#ffe08a', '#e8a93c'); }
+    say(D.sr, 960, seg(p, .5, .95), 28, 5);
+  } },
+  { d: 3000, f(p) { // clock
+    txt('when you summon them', L, 300, 38, C.mute, 700);
+    const bw = (W - L * 2) / 24, base = 760, mh = 380, e = ease(seg(p, .05, .5));
+    D.h.forEach((v, i) => { x.fillStyle = i === D.ph ? C.yl : i < 5 ? C.pu : C.or; const h = Math.max(4, mh * v / 99 * e); rr(L + i * bw + 3, base - h, bw - 6, h, 5); x.fill(); });
+    [0, 6, 12, 18].forEach(hh => txt(String(hh).padStart(2, '0'), L + hh * bw, base + 40, 22, C.dim));
+    txt(`peak: ${hr(D.ph)}`, L, 880, 48, C.wh, 800, 'left', seg(p, .45, .6));
+    txt(`${D.np}% after midnight`, L, 940, 30, C.pu, 700, 'left', seg(p, .5, .65));
+    if (multi) D.by.forEach((b, i) => txt(`${b[1].replace(' Code', '')} got your ${hr(b[5])}`, L, 1030 + i * 50, 28, TOOLC[b[0]] || C.or, 700, 'left', seg(p, .6 + i * .08, .75 + i * .08)));
+  } },
+  { d: 2800, f(p, t) { // catchphrase
+    for (let i = 0; i < 40; i++) { const a = seg(p, i / 80, i / 80 + .2); if (!a) continue; txt(`"${D.cw}"`, 80 + rnd(i) * (W - 260), 220 + rnd(i + 99) * (H - 420) + a * 30, 20 + rnd(i + 7) * 16, [C.or, C.dim, C.pk][i % 3], 700, 'left', a * .13); }
+    txt('your catchphrase', L, 400, 38, C.mute, 700, 'left', seg(p, .25, .4));
+    bigNum(`"${D.cw}"`, 620, 170, seg(p, .3, .45));
+    bigNum(`×${fmt(D.cn * ease(seg(p, .45, .75)))}`, 900, 230, seg(p, .45, .55), '#ffe08a', '#e8a93c');
+  } },
+  { d: 3600, f(p) { // persona
+    if (p > .1) for (let i = 0; i < 90; i++) { const a = seg(p, .1, .7), r = a * (300 + rnd(i) * 700), ang = rnd(i + 3) * 6.283; txt(['✻', '✦', '•', '+', '✶'][i % 5], W / 2 + Math.cos(ang) * r, 640 + Math.sin(ang) * r + a * a * 300, 24 + rnd(i + 5) * 24, [C.or, C.yl, C.pu, C.bl, C.pk][i % 5], 700, 'center', 1 - a); }
+    txt('you are…', W / 2, 330, 38, C.mute, 700, 'center');
+    txt(D.per[0], W / 2, 560, 170, C.wh, 400, 'center', seg(p, .1, .25));
+    const nl = wrapLines(D.per[1].toUpperCase(), W - L * 2, 64, 800); nl.forEach((l, i) => txt(l, W / 2, 700 + i * 76, 64, C.or, 800, 'center', seg(p, .2, .35)));
+    const ll = wrapLines(D.per[2], W - L * 2 - 40, 30); const shown = Math.floor(ll.join('').length * seg(p, .4, .9)); let s = shown;
+    ll.slice(0, 5).forEach((l, i) => { const part = l.slice(0, Math.max(0, s)); s -= l.length; if (part) txt(part, W / 2, 740 + nl.length * 76 + i * 44, 30, C.wh, 400, 'center'); });
+  } },
+  { d: 5200, f(p) { // card
+    txt(`MY ${D.y} IN AI`, L, 290, 44, C.or, 800, 'left', seg(p, 0, .1));
+    const rows = [
+      ['AI roster', D.by.map(b => `${b[1].replace(' Code', '')} ${b[4]}%`).join(' · ')],
+      ['sessions', fmt(D.s)], ['tokens', fmt(D.tk)], ['shell cmds (theirs)', fmt(D.sh)], ['sed (also theirs)', fmt(D.sed)],
+      ['streak', `${D.st} days`], ['peak hour', hr(D.ph)], ['coding age', String(D.age)], ['status', D.stat], ['catchphrase', `"${D.cw}" ×${D.cn}`],
+    ];
+    rows.forEach(([a, b], i) => { const Y = 380 + i * 62, al = seg(p, .05 + i * .04, .15 + i * .04); txt(a, L, Y, 28, C.dim, 400, 'left', al); txt(b, W - L, Y, 28, C.wh, 700, 'right', al); });
+    x.fillStyle = '#2f2c29'; x.fillRect(L, 1010, W - L * 2, 2);
+    txt(`${D.per[0]} ${D.per[1]}`, L, 1075, 40, C.or, 800, 'left', seg(p, .5, .6));
+    wrapLines(D.ver, W - L * 2, 26).slice(0, 2).forEach((l, i) => txt(l, L, 1125 + i * 38, 26, C.wh, 400, 'left', seg(p, .55, .65)));
+    txt(`get yours → ${HOST}`, L, 1230, 26, C.yl, 700, 'left', seg(p, .65, .75));
+  } },
+];
+const TOTAL = scenes.reduce((s, c) => s + c.d, 0);
+function render(t) {
+  t = Math.max(0, Math.min(TOTAL - 1, t));
+  let acc = 0, i = 0; while (i < scenes.length - 1 && t >= acc + scenes[i].d) acc += scenes[i++].d;
+  const p = (t - acc) / scenes[i].d;
+  chrome(i, scenes.length, p); scenes[i].f(p, t);
+}
+
+let start = performance.now(), recording = null;
+function loop(now) {
+  const el = now - start;
+  if (recording) { render(el); $('barI').style.width = Math.min(100, 100 * el / TOTAL) + '%'; if (el >= TOTAL + 400) recording.stop(); }
+  else render(el % (TOTAL + 1500));
+  requestAnimationFrame(loop);
+}
+(document.fonts ? Promise.race([document.fonts.load(F(40, 800)), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => { start = performance.now(); requestAnimationFrame(loop); });
+
+/* ───────── video ───────── */
+const postText = () => {
+  const by = D.by.map(b => `${b[1].replace(' Code', '')} ${b[4]}%`).join(' · ');
+  return `My ${D.y} Claude Code Wrapped ✻\n\n${fmt(D.s)} sessions · ${fmt(D.tk)} tokens\n${multi ? `AI roster: ${by}\n` : ''}My AIs ran sed ${fmt(D.sed)} times (not me)\nCatchphrase: "${D.cw}" ×${D.cn}\nApparently I'm ${D.per[1]} ${D.per[0]}\n\nGet roasted 👇\nhttps://${HOST}`;
+};
+let videoFile = null;
+function pickType() { for (const t of ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t; return null; }
+async function makeVideo() {
+  const type = pickType();
+  if (!type || !cv.captureStream) { $('msg').textContent = "This browser can't record video. Try Chrome or Safari."; return null; }
+  const btn = $('dl'); btn.disabled = true; btn.textContent = '● Recording… keep this tab open'; $('bar').style.display = 'block'; $('msg').textContent = '';
+  const chunks = []; const rec = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 6e6 });
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(250); recording = rec; start = performance.now();
+  await done; recording = null; start = performance.now();
+  const mp4 = type.startsWith('video/mp4');
+  videoFile = new File(chunks, `claude-code-wrapped-${D.y}.${mp4 ? 'mp4' : 'webm'}`, { type: mp4 ? 'video/mp4' : 'video/webm' });
+  btn.disabled = false; btn.textContent = '⬇ Download video again'; $('bar').style.display = 'none';
+  $('msg').textContent = mp4 ? '✓ Saved. Now hit "Post on X" and drop the video in.' : '✓ Saved as WebM. X needs MP4: if it refuses the file, record again in an up-to-date Chrome or Safari.';
+  if (navigator.canShare && navigator.canShare({ files: [videoFile] })) $('shareNative').style.display = 'flex';
+  return videoFile;
+}
+function save(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$('dl').onclick = async () => { const f = await makeVideo(); if (f) save(f); };
+$('post').onclick = () => { window.open('https://x.com/intent/post?text=' + encodeURIComponent(postText()), '_blank', 'noopener'); if (!videoFile) $('msg').textContent = 'Tip: download the video first (step 1), then attach it to the post.'; };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(postText()); $('msg').textContent = '✓ Post text copied.'; } catch { $('msg').textContent = postText(); } };
+$('shareNative').onclick = async () => { try { await navigator.share({ files: [videoFile], text: postText() }); } catch {} };
+$('handle').addEventListener('input', () => {});
+window.addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>

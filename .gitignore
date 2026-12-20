@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.vercel/
+# personal output: never commit your own wrap
+claude-code-wrapped-*.html
+claude-wrapped-*.txt
+*.mp4
+# early prototypes
+app/
+styles/
+wrap.py
+template.html
