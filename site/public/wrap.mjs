@@ -884,7 +884,7 @@ async function main() {
   try { fs.writeFileSync(file, card(false).join('\n') + '\n'); } catch {}
   console.log('\n' + card(true).join('\n') + '\n');
   const url = shareUrl();
-  console.log(K.dim + `  card saved → ${file}` + K.r);
+  console.log(K.dim + `  card saved → ${file.replace(HOME, '~')}` + K.r);
   const link = (u, t) => `\x1b]8;;${u}\x1b\\${t}\x1b]8;;\x1b\\`; // clickable in most modern terminals
   if (!share) console.log(K.wh + '  🎬 ' + link(url, K.or + K.bd + 'open my video + share page' + K.r) + K.dim + '   (or run again with --link to print it)' + K.r + '\n');
   if (share) { openUrl(url); console.log(K.or + '  ✻ opened in your browser: hit "Download video", then "Post on X".' + K.r + '\n'); }
